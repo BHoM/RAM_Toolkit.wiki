@@ -1,6 +1,6 @@
 The RAM_Toolkit contains methods for Pushing and pulling various BHoM Objects to RAM. The toolkit is built and tested for RAM v15.
 
-## General information
+## General Information
 
 - [Using the BHoM](https://github.com/BHoM/documentation/wiki/Using-the-BHoM)
 
@@ -10,4 +10,4 @@ The RAM_Toolkit contains methods for Pushing and pulling various BHoM Objects to
 
 - [Structural Adapters](https://github.com/BHoM/documentation/wiki/Structural-Adapters).
 
-- [RAM specific features](https://github.com/BuroHappoldEngineering/RAM_Toolkit/wiki/RAM-Specific-Capabilities)
+- [RAM Specific Capabilities](https://github.com/BuroHappoldEngineering/RAM_Toolkit/wiki/RAM-Specific-Capabilities)
