@@ -10,4 +10,4 @@ The RAM_Toolkit contains methods for Pushing and pulling various BHoM Objects to
 
 - [Structural Adapters](https://github.com/BHoM/documentation/wiki/Structural-Adapters).
 
-- [RAM specific features](https://github.com/BHoM/ETABS_Toolkit/wiki/Etabs-specific-adapter-features)
+- [RAM specific features](https://github.com/BuroHappoldEngineering/RAM_Toolkit/wiki/RAM-Specific-Capabilities)
