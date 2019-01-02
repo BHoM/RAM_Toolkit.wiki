@@ -10,4 +10,3 @@ RAM Structural System is used for gravity takeoffs, composite beam design, and m
 
 - Create a model with sloped floors and roofs (Planned for future development, low priority)
 - Freeform or complex geometry (RAM is not an appropriate application for these structures)
-- Update an existing RAM model with additional information (This is planned for future development but is not currently supported)
