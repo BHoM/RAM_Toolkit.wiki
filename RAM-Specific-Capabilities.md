@@ -3,7 +3,7 @@ RAM Structural System is used for gravity takeoffs, composite beam design, and m
 ## Things RAM_Toolkit Can Do
 
 - Read a RAM model and translate walls, floors, framing, and columns into BHoM objects.
-- Translate finished analysis models into other software using a push after pulling data from the RAM model.
+- Translate finished analysis models into other software such as Revit with RAM analysis data (studs, camber, etc).
 - Create a RAM model from scratch with framing, columns, walls, and floors to begin analysis.
 
 ## Things RAM_Toolkit Cannot Do
