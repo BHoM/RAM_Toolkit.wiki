@@ -61,9 +61,9 @@ Results handling is currently done on each object as CustomData attached to the 
 | NodeReaction | _NotImplemented_ | Global | | <ul><li>[ ] Read </li></ul>  | 
 | NodeDisplacement | _NotImplemented_ | Global | |  <ul><li>[ ] Read </li></ul>  | 
 | BarForce | BarCustomData | Local | |  <ul><li>[x] Read </li></ul>  | 
-| BarDeformation | _NotImplemented_ | Local | |  <ul><li>[ ] Read </li></ul>  | 
+| BarDeformation | _NotImplemented_ | - || |  <ul><li>[ ] Read </li></ul>  | 
 | BarStress | BarCustomData | Local | |  <ul><li>[ ] Read </li></ul>  | 
 | BarStrain | BarCustomData | Local | |  <ul><li>[ ] Read </li></ul>  | 
-| MeshResults | _NotImplemented_ | Local |  |  <ul><li>[x] Read </li></ul>  | 
+| MeshResults | _NotImplemented_ | - |  |  <ul><li>[x] Read </li></ul>  | 
 | GlobalReactions |   | Global |   |  <ul><li>[ ] Read </li></ul>  | 
 | ModalDynamics | _NotSupported_ | - | |  <ul><li>[ ] Read </li></ul>  | 
