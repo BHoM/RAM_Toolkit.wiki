@@ -64,6 +64,6 @@ Results handling is currently done on each object as CustomData attached to the 
 | BarDeformation | _NotImplemented_ | - || |  <ul><li>[ ] Read </li></ul>  | 
 | BarStress | BarCustomData | Local | |  <ul><li>[ ] Read </li></ul>  | 
 | BarStrain | BarCustomData | Local | |  <ul><li>[ ] Read </li></ul>  | 
-| MeshResults | _NotImplemented_ | - |  |  <ul><li>[x] Read </li></ul>  | 
+| MeshResults | _NotImplemented_ | - |  |  <ul><li>[ ] Read </li></ul>  | 
 | GlobalReactions |   | Global |   |  <ul><li>[ ] Read </li></ul>  | 
 | ModalDynamics | _NotSupported_ | - | |  <ul><li>[ ] Read </li></ul>  | 
