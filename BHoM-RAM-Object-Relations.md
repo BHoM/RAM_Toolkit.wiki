@@ -58,8 +58,8 @@ Results handling is currently done on each object as CustomData attached to the 
 
 |BHoM Type | RAM  Type | Default Axis | Notes | Implementation |
 |:-----------|:----------|:---------|:---|:---|
-| NodeReaction | _NotImplemented_ | Global | | <ul><li>[x] Read </li></ul>  | 
-| NodeDisplacement | _NotImplemented_ | Global | |  <ul><li>[x] Read </li></ul>  | 
+| NodeReaction | _NotImplemented_ | Global | | <ul><li>[ ] Read </li></ul>  | 
+| NodeDisplacement | _NotImplemented_ | Global | |  <ul><li>[ ] Read </li></ul>  | 
 | BarForce | BarCustomData | Local | |  <ul><li>[x] Read </li></ul>  | 
 | BarDeformation | _NotImplemented_ | Local | |  <ul><li>[ ] Read </li></ul>  | 
 | BarStress | BarCustomData | Local | |  <ul><li>[ ] Read </li></ul>  | 
