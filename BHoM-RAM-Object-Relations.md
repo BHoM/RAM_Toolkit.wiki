@@ -28,71 +28,41 @@ The following outlines what BHoM type that corresponds to each of the RAM types 
 
 ### Section Properties
 
-When pushing a section property, the adapter first tries to create a standard section based on the name of the section. If the section name is not recognized in a section table, the member is created with no section, and section may be applied / created in RAM.
+RAM handles section properties by section name for all steel sections. Therefore, creating sections is done by creating a bar with a section name that matches a section from one of RAM's steel section tables (IE W12x22). For concrete sections, RAM can create / read the section name and that it is a concrete section, but will not read custom profiles, material properties, etc.
 
 #### Steel profiles
 
-If a matching Standard section can't be found the member will be created without a section profile applied.
-
-|BHoM Type | RAM Type | Notes | Implementation |
-|:---|:---|:---|:---|
-| AngleProfile | _NotSupported_ |  |<ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
-| BoxProfile | | _NotSupported_ |  |<ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
-| ChannelProfile | _NotSupported_ |  |<ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
-| CircleProfile | _NotSupported_ |  |<ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
-| FabricatedBoxProfile | _NotSupported_ |  |<ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
-| FabricatedISectionProfile | _NotSupported_ |  |<ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
-| FreeFormProfile | _NotSupported_ |  |<ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
-| GeneralisedFabricatedBoxProfile | _NotSupported_ |  |<ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
-| ISectionProfile | _NotSupported_ |  |<ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
-| KiteProfile | _NotSupported_ |  |<ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
-| RectangleProfile | _NotSupported_ |  |<ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
-| TSectionProfile | _NotSupported_ |  |<ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
-| TubeProfile | _NotSupported_ |  |<ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
-| ZSectionProfile | _NotSupported_ |  |<ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
-
-#### Concrete profiles
-
-The following concrete profiles are supported in robot:  
-
-|BHoM Type | RAM Type | Notes | Implementation |  
-|:---|:---|:---|:---|  
-| RectangleProfile | Rectangular |  |<ul><li>[x] Create</li><li>[x] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  |  
-| CircleProfile | Circular |  |<ul><li>[x] Create</li><li>[x] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  |  
-| FabricatedISectionProfile | _NotSupported_ |  |<ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
-| ISectionProfile | | _NotSupported_ |  |<ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
-| FreeFormProfile | _NotSupported_ |  |<ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | section |<ul><li>[ ] Create</li><li>[x] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  |  
-| TSectionProfile | _NotImplemented_ |  |<ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  |  
+If a matching section name can't be found in any design table the member will be created without a section profile applied. RAM only supports custom sections through the creation of a custom design table based off of the default design tables shipped with RAM. If custom design tables exist, RAM can create members with those custom sections based off of section name as well.
 
 ## Loading
 
 |BHoM Type | RAM  Type | Notes | Implementation |
 |:-----------|:----------|:---------|:---|
-| Loadcase | Load Case | Loadcase can not have the same number as any other load case or load combination | <ul><li>[x] Create</li><li>[x] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
-| LoadCombination | Load Case Combination | Load combination can not have the same number as any other load case or load combination | <ul><li>[x] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+| Loadcase | Load Case | Loadcase can not have the same number as any other load case or load combination | <ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+| LoadCombination | Load Case Combination | Load combination can not have the same number as any other load case or load combination | <ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
 | GravityLoad | Self-weight | | <ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
-| PointForce | Nodal Force | | <ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
-| PointDisplacement | Imposed displacement |  | <ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul> | 
-| PointAcceleration | Imposed acceleration | | <ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
-| PointVelocity | Imposed velocity || <ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
-| BarUniformlyDistributedLoad | Uniform load | | <ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
-| BarVaryingDistributedLoad | Trazoidel load (2p/3p/4p) | | <ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
-| BarPointLoad | Bar Force |  | <ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
-| BarPrestressLoad | Dilatation |  | <ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
-| BarTemperatureLoad | Thermal load |   | <ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+| PointForce | _NotImplemented_ | | <ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+| PointDisplacement | _NotImplemented_ |  | <ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul> | 
+| PointAcceleration | _NotImplemented_ | | <ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+| PointVelocity | _NotImplemented_ || <ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+| BarUniformlyDistributedLoad | _NotImplemented_ | | <ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+| BarVaryingDistributedLoad | _NotImplemented_ | | <ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+| BarPointLoad | _NotImplemented_ |  | <ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+| BarPrestressLoad | _NotSupported_ |  | <ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+| BarTemperatureLoad | _NotSupported_ |   | <ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
 | AreaUniformalyDistributedLoad | Planar load |   | <ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
 | AreaTemperatureLoad | _NotSupported_ | | <ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
 
 ## Results
-
+Results handling is currently done on each object as CustomData attached to the object.
 |BHoM Type | RAM  Type | Default Axis |Notes | Implementation |
 |:-----------|:----------|:---------|:---|:---|
-| NodeReaction |   | Global | | <ul><li>[x] Read </li></ul>  | 
-| NodeDisplacement |   | Global | |  <ul><li>[x] Read </li></ul>  | 
-| BarForce |   | Local | |  <ul><li>[x] Read </li></ul>  | 
-| BarDeformation |   | Local | |  <ul><li>[ ] Read </li></ul>  | 
-| BarStress |   | Local | |  <ul><li>[ ] Read </li></ul>  | 
-| BarStrain |   | Local | |  <ul><li>[ ] Read </li></ul>  | 
-| MeshResults |   | Local |  |  <ul><li>[x] Read </li></ul>  | 
+| NodeReaction | _NotImplemented_ | Global | | <ul><li>[x] Read </li></ul>  | 
+| NodeDisplacement | _NotImplemented_ | Global | |  <ul><li>[x] Read </li></ul>  | 
+| BarForce | BarCustomData | Local | |  <ul><li>[x] Read </li></ul>  | 
+| BarDeformation | _NotImplemented_ | Local | |  <ul><li>[ ] Read </li></ul>  | 
+| BarStress | BarCustomData | Local | |  <ul><li>[ ] Read </li></ul>  | 
+| BarStrain | BarCustomData | Local | |  <ul><li>[ ] Read </li></ul>  | 
+| MeshResults | _NotImplemented_ | Local |  |  <ul><li>[x] Read </li></ul>  | 
 | GlobalReactions |   | Global |   |  <ul><li>[ ] Read </li></ul>  | 
-| ModalDynamics |   | - | |  <ul><li>[ ] Read </li></ul>  | 
+| ModalDynamics | _NotSupported_ | - | |  <ul><li>[ ] Read </li></ul>  | 
