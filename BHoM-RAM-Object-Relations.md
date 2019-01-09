@@ -55,7 +55,7 @@ If a matching section name can't be found in any design table the member will be
 
 ## Results
 Results handling is currently done on each object as CustomData attached to the object.
-|BHoM Type | RAM  Type | Default Axis |Notes | Implementation |
+|BHoM Type | RAM  Type | Default Axis | Notes | Implementation |
 |:-----------|:----------|:---------|:---|:---|
 | NodeReaction | _NotImplemented_ | Global | | <ul><li>[x] Read </li></ul>  | 
 | NodeDisplacement | _NotImplemented_ | Global | |  <ul><li>[x] Read </li></ul>  | 
