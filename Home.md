@@ -10,4 +10,8 @@ The RAM_Toolkit contains methods for Pushing and pulling various BHoM Objects to
 
 - [Structural Adapters](https://github.com/BHoM/documentation/wiki/Structural-Adapters)
 
+- [Comparison tables of the BHoM and RAM types](https://github.com/BuroHappoldEngineering/RAM_Toolkit/wiki/BHoM-RAM-Object-Relations)
+
+- [Known issues](https://github.com/BuroHappoldEngineering/RAM_Toolkit/wiki/Known-Issues)
+
 - [RAM Specific Capabilities](https://github.com/BuroHappoldEngineering/RAM_Toolkit/wiki/RAM-Specific-Capabilities)
