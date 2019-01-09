@@ -1,4 +1,4 @@
-The following outlines what BHoM type that corresponds to each of the RAM types supported
+The following outlines what BHoM type corresponds to each of the RAM types supported
 
 ## Elements
 
