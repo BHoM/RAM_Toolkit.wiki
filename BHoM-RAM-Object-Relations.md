@@ -1,0 +1,102 @@
+The following outlines what BHoM type that corresponds to each of the RAM types supported
+
+## Elements
+
+|BHoM type | RAM type | Notes | Implementation |
+|:-----------|:----------|:---------|:---|
+| Bar  | Bar | | <ul><li>[x] Create</li><li>[x] Read </li><li>[ ] Update</li><li>[x] Delete </li></ul>  | 
+| Node | Node | | <ul><li>[x] Create</li><li>[x] Read </li><li>[x] Update</li><li>[x] Delete </li></ul>  | 
+| FeMesh |  |  | <ul><li>[ ] Create</li><li>[x] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+| RigidLink | Rigid Link  |  | <ul><li>[x] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+| PanelPlanar | Panel | | <ul><li>[x] Create</li><li>[x] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+
+## Properties
+
+|BHoM type | RAM type | Notes | Implementation |
+|:-----------|:----------|:---------|:---|
+| Material | Material |  |<ul><li>[x] Create</li><li>[x] Read </li><li>[x] Update</li><li>[x] Delete </li></ul>  | 
+| SteelSection | Standard or Parameteric Section | see [Section Properties](#Section-Properties) for more details | <ul><li>[x] Create</li><li>[x] Read </li><li>[x] Update</li><li>[x] Delete </li></ul>  | 
+| ConcreteSection | Parametric Section  | see [Section Properties](#Section-Properties) for more details |<ul><li>[x] Create</li><li>[x] Read </li><li>[x] Update</li><li>[x] Delete </li></ul>  | 
+| ExplicitSection | _NotImplemented_ | |<ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+| CableSection | _NotImplemented_ |  |<ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+| CompositeSection | _NotSupported_ | |<ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+| ConstantThickness | Thickness - Homogeneous | | <ul><li>[x] Create</li><li>[x] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+| LoadingPanelProperty | Cladding | | <ul><li>[x] Create</li><li>[x] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+| Waffle | Thickness - Orthotropic | | <ul><li>[x] Create</li><li>[x] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+| Ribbed | Thickness - Orthotropic | | <ul><li>[x] Create</li><li>[x] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+| LinkConstraint | Rigid Link Condition | | <ul><li>[x] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+
+### Section Properties
+
+When pushing a section property, the adapter first tries to create a standard section based on the name of the section. Which of the section data bases that will be used depends on the [RobotConfig](https://github.com/BuroHappoldEngineering/Robot_Toolkit/wiki/Robot-specific-adapter-features#databasesettings). Bear in mind here that this will trump the numerical parameters of the section, that is, if the Section Name is equivalent to a standard section in Robot, the geometrical properties of the section being pushed will be ignored. 
+
+#### Steel profiles
+
+If a matching Standard section can't be found the following parametric section will get created. Note that some properties such as
+- Corner, toe and fillet radii
+- Weld size
+
+will be lost when creating these parametric sections.
+
+|BHoM Type | Robot Type | Notes | Implementation |
+|:---|:---|:---|:---|
+| AngleProfile | _NotSupported_ | This section can be created but is not fully supported by Robot. The section can be displayed but will have section constants set to 0 |<ul><li>[x] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+| BoxProfile |  Rectangular  |   |<ul><li>[x] Create</li><li>[x] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+| ChannelProfile |  C-Shape  |   |<ul><li>[x] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+| CircleProfile|  Tube - Solid  |   |<ul><li>[x] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+| FabricatedBoxProfile | Box-III  |   |<ul><li>[x] Create</li><li>[x] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+| FabricatedISectionProfile | I-monosymmetric  |   |<ul><li>[x] Create</li><li>[x] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul> |
+| FreeFormProfile | _NotSupported_ | Area, moment of inertia and other properties will still be assigned as a custom section |<ul><li>[x] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+| GeneralisedFabricatedBoxProfile |  Box-III  |   |<ul><li>[x] Create</li><li>[x] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  |
+| ISectionProfile|  I-bisymmetric  |   |<ul><li>[x] Create</li><li>[x] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+| KiteProfile | _NotSupported_  | Area, moment of inertia and other properties will still be assigned as a custom section  |<ul><li>[x] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+| RectangleProfile | Rectanular - Solid  |   |<ul><li>[x] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  |  
+| TSectionProfile |  T-Shape  |   |<ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+| TubeProfile |  Tube - Holow  |   |<ul><li>[x] Create</li><li>[x] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+| ZSectionProfile |  _NotSupported_  |   |<ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+
+#### Concrete profiles
+
+The following concrete profiles are supported in robot:  
+
+|BHoM Type | RAM Type | Notes | Implementation |  
+|:---|:---|:---|:---|  
+| RectangleProfile | Rectangular |  |<ul><li>[x] Create</li><li>[x] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  |  
+| CircleProfile | Circular |  |<ul><li>[x] Create</li><li>[x] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  |  
+| FabricatedISectionProfile | I-monosymmetric |  |<ul><li>[x] Create</li><li>[x] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  |  
+| ISectionProfile | I-bisymmetric |  |<ul><li>[x] Create</li><li>[x] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  |  
+| FreeFormProfile | _NotSupported_ | Area, moment of inertia and other properties will still be assigned as a custom section |<ul><li>[x] Create</li><li>[x] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  |  
+| TSectionProfile | T-Shape |  |<ul><li>[x] Create</li><li>[x] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  |  
+
+## Loading
+
+|BHoM Type | RAM  Type | Notes | Implementation |
+|:-----------|:----------|:---------|:---|
+| Loadcase | Load Case | Loadcase can not have the same number as any other load case or load combination | <ul><li>[x] Create</li><li>[x] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+| LoadCombination | Load Case Combination | Load combination can not have the same number as any other load case or load combination | <ul><li>[x] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+| GravityLoad | Self-weight | | <ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+| PointForce | Nodal Force | | <ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+| PointDisplacement | Imposed displacement |  | <ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul> | 
+| PointAcceleration | Imposed acceleration | | <ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+| PointVelocity | Imposed velocity || <ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+| BarUniformlyDistributedLoad | Uniform load | | <ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+| BarVaryingDistributedLoad | Trazoidel load (2p/3p/4p) | | <ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+| BarPointLoad | Bar Force |  | <ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+| BarPrestressLoad | Dilatation |  | <ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+| BarTemperatureLoad | Thermal load |   | <ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+| AreaUniformalyDistributedLoad | Planar load |   | <ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+| AreaTemperatureLoad | _NotSupported_ | | <ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+
+## Results
+
+|BHoM Type | RAM  Type | Default Axis |Notes | Implementation |
+|:-----------|:----------|:---------|:---|:---|
+| NodeReaction |   | Global | | <ul><li>[x] Read </li></ul>  | 
+| NodeDisplacement |   | Global | |  <ul><li>[x] Read </li></ul>  | 
+| BarForce |   | Local | |  <ul><li>[x] Read </li></ul>  | 
+| BarDeformation |   | Local | |  <ul><li>[ ] Read </li></ul>  | 
+| BarStress |   | Local | |  <ul><li>[ ] Read </li></ul>  | 
+| BarStrain |   | Local | |  <ul><li>[ ] Read </li></ul>  | 
+| MeshResults |   | Local |  |  <ul><li>[x] Read </li></ul>  | 
+| GlobalReactions |   | Global |   |  <ul><li>[ ] Read </li></ul>  | 
+| ModalDynamics |   | - | |  <ul><li>[ ] Read </li></ul>  | 
