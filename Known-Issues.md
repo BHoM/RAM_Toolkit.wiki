@@ -6,7 +6,7 @@ Walls must be modeled as below, walls with internal cutouts not modeled as openi
 
 ## Floor Modeling
 
-Floor Slabs With Shared Edges can cause errors in RAM due to duplicated slab edges. In RAM, these duplicated slab edges may not appear, although going into the slab edge edit interface (delete, move, etc) makes them visible, allowing you to delete invisible edges, after which point those edges will work. Recommended way to handle this is to minimize shared slab edges.
+Floor Slabs should be modeled as slab edges would be modeled in RAM. This means one planar panel per floor, with a single closed polycurve representing the external edge and all internal loops as openings.
 
 Openings are created as slab edges which can then be used to trace to create openings. This is because the API method for Adding Openings is not implemented in RAM. Feature to be added if made available in the RAM API in future releases.
 
