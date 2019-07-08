@@ -1,3 +1,6 @@
+## Column Modeling
+
+Columns should be modelled split at all levels as they would be in RAM. Columns modeled across multiple levels will cause inaccuracies and/or errors.
 
 ## Wall Modeling
 
