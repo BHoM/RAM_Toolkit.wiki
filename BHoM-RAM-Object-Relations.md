@@ -38,14 +38,14 @@ If a matching section name can't be found in any design table the member will be
 
 |BHoM Type | RAM  Type | Notes | Implementation |
 |:-----------|:----------|:---------|:---|
-| Loadcase | Load Case | Loadcase can not have the same number as any other load case or load combination | <ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
-| LoadCombination | Load Case Combination | Load combination can not have the same number as any other load case or load combination | <ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+| Loadcase | Load Case | Loadcase can not have the same number as any other load case or load combination | <ul><li>[ ] Create</li><li>[ ] Read </li><li>[x] Update</li><li>[ ] Delete </li></ul>  | 
+| LoadCombination | Load Case Combination | Load combination can not have the same number as any other load case or load combination | <ul><li>[ ] Create</li><li>[ ] Read </li><li>[x] Update</li><li>[ ] Delete </li></ul>  | 
 | GravityLoad | Self-weight | | <ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
-| PointForce | _NotImplemented_ | | <ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+| PointForce | Point Load | | <ul><li>[ ] Create</li><li>[ ] Read </li><li>[x] Update</li><li>[ ] Delete </li></ul>  | 
 | PointDisplacement | _NotImplemented_ |  | <ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul> | 
 | PointAcceleration | _NotImplemented_ | | <ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
 | PointVelocity | _NotImplemented_ || <ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
-| BarUniformlyDistributedLoad | _NotImplemented_ | | <ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
+| BarUniformlyDistributedLoad | As RAM line load | | <ul><li>[ ] Create</li><li>[ ] Read </li><li>[x] Update</li><li>[ ] Delete </li></ul>  | 
 | BarVaryingDistributedLoad | _NotImplemented_ | | <ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
 | BarPointLoad | _NotImplemented_ |  | <ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
 | BarPrestressLoad | _NotSupported_ |  | <ul><li>[ ] Create</li><li>[ ] Read </li><li>[ ] Update</li><li>[ ] Delete </li></ul>  | 
