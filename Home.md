@@ -1,4 +1,4 @@
-The RAM_Toolkit contains methods for Pushing and pulling various BHoM Objects to RAM. The toolkit is built and tested for RAM v15.
+The RAM_Toolkit contains methods for Pushing and pulling various BHoM Objects to RAM. The toolkit is built and tested for RAM v17.
 
 ## General Information
 
